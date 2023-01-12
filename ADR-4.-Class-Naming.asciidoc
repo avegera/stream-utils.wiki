@@ -1,0 +1,18 @@
+Status: PROPOSED
+
+== Status
+What is the status, such as proposed, accepted, rejected, deprecated, superseded, etc.?
+
+== Context
+
+Почему надо покороче?
+Кто-то не любит статические импорты и юзает, надо использовать что-то
+
+
+Примеры названия классов:
+
+== Decision
+What is the change that we're proposing and/or doing?
+
+== Consequences
+What becomes easier or more difficult to do because of this change?
