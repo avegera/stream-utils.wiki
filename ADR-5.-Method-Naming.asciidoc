@@ -1,0 +1,18 @@
+Status: PROPOSED
+
+== Status
+What is the status, such as proposed, accepted, rejected, deprecated, superseded, etc.?
+
+== Context
+
+safeMapToList()
+
+safe() - not necessary, any operation should be safe by default
+toList() - not necessary because it's default behavior
+
+
+== Decision
+What is the change that we're proposing and/or doing?
+
+== Consequences
+What becomes easier or more difficult to do because of this change?
