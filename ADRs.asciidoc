@@ -1,0 +1,3 @@
+The list of ADRs
+
+`https://github.com/avegera/stream-utils/wiki/ADR-1.-Structure-of-classes-and-methods`
