@@ -1,3 +1,10 @@
+== Status
+Status: PROPOSED
+
+== Context
+What is the issue that we're seeing that is motivating this decision or change?
+
+== Decision
 Библиотека по умолчанию безопасно работает с Null-коллекциями. То есть даже если коллекция is null, то она будет заменена empty коллекцией. 
 
 Для простоты синтаксиса слово safe можно опустить (см. ADR-4 и ADR-5)
@@ -6,3 +13,6 @@
  надо заюзать аннотацию.
 
 ВЫбор аннотации не принципиален, главное сделать через optional dependency
+
+== Consequences
+What becomes easier or more difficult to do because of this change?
