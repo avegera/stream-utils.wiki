@@ -107,6 +107,8 @@ Mostly by . But it doesn't work with . it's weird to put some matchers (like `an
 * Теряется простота, нет четкого алгоритма какой класс импортить
 |===
 
+TODO: group by terminal operation (more precisely than by output type)
+
 
 ## Decision
 At the end it's some mix of output type.
