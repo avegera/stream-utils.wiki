@@ -2,12 +2,12 @@
 |===========================
 | Status        | PROPOSED  
 | Created Date  | 2022-12-28
-| Decision Date | 2023-01-14
+| Decision Date | 2023-01-15
 |===========================
 
 ## Context
 
-There a different ways how to structure classes with stream utility methods. 
+There are different ways how to structure classes with stream utility methods. 
 
 For example, we can put all methods into one class.
 
@@ -111,14 +111,17 @@ Mostly by . But it doesn't work with . it's weird to put some matchers (like `an
 ## Decision
 At the end it's some mix of output type.
 
-* Streams for methods that returns Stream 
-* Sets for methods that returns Set
-* Lists for methods that returns List
-* Counters for methods like count()
-* Классы Matchers that retirns boolean
-* Finders for findFirst() and findAny()
-* Iterations for methods like forEach()
+Separate classes for methods that:
 
+* returns `https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html[Stream<T>]` 
+* returns `https://docs.oracle.com/javase/8/docs/api/java/util/Set.html[Set<T>]`
+* returns `https://docs.oracle.com/javase/8/docs/api/java/util/List.html[List<T>]`
+* returns `https://docs.oracle.com/javase/8/docs/api/java/util/Map.html[Map<K, V>]`
+* returns `long` as a result of terminal operation `https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html#count--[count()]`
+* returns `boolean` as a result of terminal operations like `allMatch()`, `anyMatch()` and `noneMatch()`
+* returns `T` or `Optional<T>` as a result of `findFirst()` and `findAny()` terminal operations
+* returns `String` as a result of terminal operations like `collect(joining())`
+* do iterations for methods like `forEach()`
 
 Grouping by output type should be 
 
