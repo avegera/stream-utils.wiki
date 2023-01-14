@@ -2,12 +2,25 @@
 |===========================
 | Status        | PROPOSED  
 | Created Date  | 2022-12-28
-| Decision Date | 
+| Decision Date | 2023-01-14
 |===========================
 
 ## Context
 
-There a different ways how to structure classes with stream utility methods. The following table contains comparisons of different approaches. 
+There a different ways how to structure classes with stream utility methods. 
+
+For example, we can put all methods into one class.
+
+But taking into account that total amount of methods will be several hundreds (see acceptance criteria page) we have group them by classes or/and java packages.
+
+
+Group by packages is overhead right now.
+
+So the optimal grouping is by classes. This ADR should specify approach/strategy how we will group methods into classes and define clear criteria for grouping.
+TODO: document (in javadoc also) groups: if new method find somethin using commands like find***() then put it to ... class. 
+
+
+The following table contains comparisons of different approaches. 
 
 [options="header,footer"]
 .Comparison of class layouts 
@@ -98,16 +111,16 @@ Mostly by . But it doesn't work with . it's weird to put some matchers (like `an
 ## Decision
 At the end it's some mix of output type.
 
-* Streams для типов возвращающих Stream 
-* Sets для типов возвращающих Set
-* Lists для типов возвращающих List
-* Counters для операци типа count()
-* Классы Matchers возвращающие boolean
-* Finders для findFirst() и findAny()
-* Iterations для методов forEach() и прочее
+* Streams for methods that returns Stream 
+* Sets for methods that returns Set
+* Lists for methods that returns List
+* Counters for methods like count()
+* Классы Matchers that retirns boolean
+* Finders for findFirst() and findAny()
+* Iterations for methods like forEach()
 
 
-Группировка by output type should be 
+Grouping by output type should be 
 
 
 ## Consequences
