@@ -12,11 +12,12 @@ There a different ways how to structure classes with stream utility methods. The
 [options="header,footer"]
 .Comparison of class layouts 
 |===
-| Approach Description | Examples | Pros | Cons 
+| Approach Description | Pros | Cons 
 |*One class for all methods* 
  
 TBD
-|StreamUtils.java
+
+StreamUtils.java
 |Always import one class and forget
 |* Слишком много методов
 
@@ -25,7 +26,8 @@ TBD
 |*Classes by feature*
  
 TBD
-|Примеры функциональности:
+
+Примеры функциональности:
 
 * Common Map / Filter
 
@@ -46,34 +48,34 @@ TBD
 |*Classes by input parameter*
 
 TBD
-|Collection
+* Collection
 
-Iterator
+* Iterator
 
-Iterable
+* Iterable
 
-Array
+* Array
 
-etc.
+* etc.
 |
 |Все равно большие классы 
 
 |*Classes by output parameter*
 
 TBD
-|List
+* List
 
-Set
+* Set
 
-Map
+* Map
 
-String 
+* String 
 
-boolean
+* boolean
 
-long
+* long
 
-etc. 
+* etc. 
 
 |
 | Что делать с методами возращаюшими void?
