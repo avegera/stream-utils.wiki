@@ -123,7 +123,10 @@ Separate classes for methods that:
 * returns `boolean` as a result of terminal operations like `allMatch()`, `anyMatch()` and `noneMatch()`
 * returns `T` or `Optional<T>` as a result of `findFirst()` and `findAny()` terminal operations
 * returns `String` as a result of terminal operations like `collect(joining())`
-* do iterations for methods like `forEach()`
+* returns `void` and do iterations for methods like `forEach()`
+
+TODO: convert this list to table
+| Terminal operation | Result Type |
 
 Grouping by output type should be 
 
