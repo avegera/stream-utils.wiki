@@ -27,7 +27,7 @@ There are two main ways how to structure stream utility methods. We have to spec
 
 * Anyway requires some logical separation in the code (additional comments/lines that separates method groups)
 |*Separate classes divided by some criteria*
-|* Lower level of granularity
+|* Better level of granularity
 
 * Reduces cognitive effort for users (with clear naming, of course)
 
