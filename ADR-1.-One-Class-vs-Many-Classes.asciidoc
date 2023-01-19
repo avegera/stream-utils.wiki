@@ -15,10 +15,10 @@ There are two main ways how to structure stream utility methods. We have to spec
 |===
 | Approach | Pros | Cons
 |*One class for all methods*
+
 |* Easy for library users, they always use import of a single class
 
 * For new methods there is no effort to choose between using of existing class or creating a new one
-
 |* Looks like garbage of unstructured methods
 
 * Requires regular efforts to find desired method in the long list
@@ -26,7 +26,6 @@ There are two main ways how to structure stream utility methods. We have to spec
 * Scrolling!
 
 * Anyway requires some logical separation in the code (additional comments/lines that separates method groups)
-
 |*Separate classes divided by some criteria*
 |* Lower level of granularity
 
