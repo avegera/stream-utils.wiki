@@ -1,5 +1,9 @@
 == Status
-Status: PROPOSED
+|===========================
+| Status        | PROPOSED
+| Created Date  | 2023-01-12
+| Decision Date |
+|===========================
 
 == Context
 What is the issue that we're seeing that is motivating this decision or change?

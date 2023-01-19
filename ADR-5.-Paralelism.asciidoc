@@ -1,0 +1,17 @@
+== Status
+|===========================
+| Status        | PROPOSED
+| Created Date  | 2023-01-12
+| Decision Date |
+|===========================
+
+== Context
+Specify should we support parallel operations or not.
+
+If not, what if we will decide to add parallel operations in future.
+
+== Decision
+What is the change that we're proposing and/or doing?
+
+== Consequences
+What becomes easier or more difficult to do because of this change?

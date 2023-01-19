@@ -1,7 +1,9 @@
-Status: PROPOSED
-
 == Status
-What is the status, such as proposed, accepted, rejected, deprecated, superseded, etc.?
+|===========================
+| Status        | PROPOSED
+| Created Date  | 2023-01-12
+| Decision Date |
+|===========================
 
 == Context
 

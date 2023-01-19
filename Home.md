@@ -1,11 +1,21 @@
-Welcome to the stream-utils wiki!
+# Laconic Stream Utils
 
+Welcome to the stream-utils wiki! This is a library of laconic method-aliases for safety stream operations with collections in Java.
 
-The list of ADRs:
+## User Guide
 
-* ADR-1. Class Structure
-* ADR-2. Nullability
-* ADR-3. Immutablity
-* ADR-4. Parallelism
-* ADR-5. Class Naming
-* ADR-6. Method Naming
+TBD
+
+## ADRs
+
+The Architecture Decision Records (ADR) specified using [template by Michael Nygard](https://github.com/joelparkerhenderson/architecture-decision-record/blob/main/templates/decision-record-template-by-michael-nygard/index.md). 
+
+The list of ADRs describes the decisions that affect development direction:
+
+* [ADR-1. One class vs Many Classes](ADR-1.-One-class-vs-Many-Classes.asciidoc)
+* [ADR-2. Class Structure](ADR-2.-Class-Structure.asciidoc)
+* [ADR-3. Nullability](ADR-3.-Input-Nullability.asciidoc)
+* [ADR-4. Immutability](ADR-4.-Immutability.asciidoc)
+* [ADR-5. Parallelism](ADR-5.-Paralelism.asciidoc)
+* [ADR-6. Class Naming](ADR-6.-Class-Naming.asciidoc)
+* [ADR-7. Method Naming](ADR-7.-Method-Naming.asciidoc)
