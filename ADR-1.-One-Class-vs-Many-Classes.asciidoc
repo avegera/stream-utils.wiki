@@ -6,7 +6,6 @@
 |===========================
 
 == Context
-
 Initially, all stream utility methods were placed in a single class `StreamUtils.java`. This approach has its advantages, but at the same time such a class will quickly become overloaded.
 
 There are two main ways how to structure stream utility methods. We have to specify which approach to follow:
@@ -16,13 +15,11 @@ There are two main ways how to structure stream utility methods. We have to spec
 |===
 | Approach | Pros | Cons
 |*One class for all methods*
-|
-* Easy for library users, they always use import of a single class
+|* Easy for library users, they always use import of a single class
 
 * For new methods there is no effort to choose between using of existing class or creating a new one
 
-|
-* Looks like garbage of unstructured methods
+|* Looks like garbage of unstructured methods
 
 * Requires regular efforts to find desired method in the long list
 
@@ -31,14 +28,12 @@ There are two main ways how to structure stream utility methods. We have to spec
 * Anyway requires some logical separation in the code (additional comments/lines that separates method groups)
 
 |*Separate classes divided by some criteria*
-|
-* Lower level of granularity
+|* Lower level of granularity
 
 * Reduces cognitive effort for users (with clear naming, of course)
 
 * Just logical!
-|
-* Requires to remember which methods belongs to which class
+|* Requires to remember which methods belongs to which class
 
 * For new methods, the decision algorithm must be specified: create a separate class or use an existing one
 
