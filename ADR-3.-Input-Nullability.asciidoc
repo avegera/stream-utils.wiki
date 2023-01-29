@@ -18,5 +18,10 @@ What is the issue that we're seeing that is motivating this decision or change?
 
 ВЫбор аннотации не принципиален, главное сделать через optional dependency
 
+https://github.com/JetBrains/java-annotations
+
+
+if someone want to throw NPE before they can do it manually before the stream-utils method call.
+
 == Consequences
 What becomes easier or more difficult to do because of this change?

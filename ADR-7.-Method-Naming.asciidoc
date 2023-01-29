@@ -10,8 +10,13 @@
 safe() - not necessary, any operation should be safe by default
 toList() - not necessary because it's default behavior
 
+
 == Decision
 What is the change that we're proposing and/or doing?
+
+Make naming idiomatic (as it defined in Java )
+not to introduce new wording
+
 
 == Consequences
 What becomes easier or more difficult to do because of this change?

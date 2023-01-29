@@ -1,0 +1,8 @@
+== Context
+
+Could methods from library class A use another methods from class B in `stream-utils`?
+
+the most re-usable method is `safeStream()` (it might be exception), but what about others?
+
+== Decision
+

@@ -13,8 +13,32 @@
 
 Примеры названия классов:
 
+We decided split methods by result type (see ADR-2).
+
+
+
+Utils | long naming |
+Lists (plural form of result type) |
+
+
+References:
+Java utility methods examples
+Guava naming
+
 == Decision
 What is the change that we're proposing and/or doing?
+
+
+If result type is and no methods . SO it's ok to call class as feature, not by result type name.
+For instance, methods `forEach()` and `forEachOrdered()` return `void`.
+It's fine to call class `Iterators` instead of `Voids` because it's more meaningful.
+
+THe disadvantage, if in future it will be some new method with void result but without forEach() method nature, we will need to crate a new class.
+
+Analysis of JDK 19 API says that we don't have it in nearest future.
+
+
+
 
 == Consequences
 What becomes easier or more difficult to do because of this change?

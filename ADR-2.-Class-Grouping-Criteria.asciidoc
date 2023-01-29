@@ -1,0 +1,148 @@
+== Status
+|===========================
+| Status        | ACCEPTED
+| Created Date  | 2022-12-28
+| Decision Date | 2023-01-26
+|===========================
+
+== Context
+
+=== Introduction
+The previous decision was to use separate classes for grouping methods in the `stream-utils` library (see xref:ADR-1.-One-Class-vs-Many-Classes.asciidoc[ADR-1]). The current ADR should specify the criteria how to group methods into classes.
+
+*What kind of methods do we have?*
+
+It's various method-aliases for intermediate and terminal https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/stream/Stream.html[`Stream`]-class operations (and their composition).
+
+*How many methods do we have?*
+
+It will be 200+ method-aliases in future.
+
+=== Problems
+* What grouping criteria should we use for method-aliases?
+
+* It's not clear how to choose between using of existing class or creating a new one?
+
+=== Goals
+* Specify the criteria how to group method-aliases into separate classes.
+
+* For any new method-alias, it should be obvious which class to place it in (or create a new one).
+
+=== Comparison of Grouping Criteria
+
+The following table contains comparisons of different groping approaches.
+
+[options="header"]
+|===
+| Grouping Approach | Pros | Cons
+|*Group by feature*
+
+For example: map,
+filter, collect to list/set/map, iteration, merge collections/streams, join strings, etc.
+
+|* It's pretty straightforward to choose class in case of single operation
+
+|* What to do with composite operations like filter and join to string, map and groupBy, etc.
+
+|*Group by input argument*
+
+For example: Array, Collection, Iterator, etc.
+
+|
+* It's obvious which class to use in most cases
+
+|
+* Still large classes
+
+* How to choose class for methods with different arguments like: `merge(Collection<T> collection, T[] array)`
+
+|*Group by output type*
+
+For example: List, Set, Map, String, boolean, long, void, etc.
+
+|* Always unambiguous (with abstract enough class naming)
+|* For some output types (like primitive `boolean`, `long`, etc.) the methods will have absolutely different nature. It will complicate the class naming, make it more abstract.
+
+| *Group by terminal operation*
+
+|* It's more precisely than by output type.
+|* In case of `collect()` terminal operation we need know collector type. So, one collector = one class? If not the big question by which criteria to combine collectors into classes.
+
+* In some cases it's too high level of granularity. For instance, methods `findFirst()` and `findAny()` will be in separate classes.
+
+|*Group by mix of feature/input type/output type*
+
+| * Custom granularity level
+
+|* Unnecessary complexity appears in the class structure
+
+* Needs tricky naming convention for classes
+
+|===
+
+== Decision
+
+. We will group methods by output type. For method-aliases:
+.. without terminal operation (i.e. returns `Stream<T>`) a separate class should be introduced.
+.. with terminal operation:
+... use separate class for each output type.
+... in case of java collection framework interfaces (List<T>, Set<T>, Map<K, V>, etc.) separate class should be introduced (per collection).
+
+. In rare cases it might be required to introduce a new class with the same return type. We should avoid it in general. But if it's really necessary, then it must be approved through the new ADR.
+
+The following table contains an example list of methods grouped by output type:
+
+[options="header"]
+|===
+| Method Output Type | Operation
+.2+| List<T>
+|.collect(Collectors.toList())
+|.collect(Collectors.toUnmodifiableList())
+.2+| Set<T>
+|.collect(Collectors.toSet())
+|.collect(Collectors.toUnmodifiableSet())
+.6+| Map<K, V>
+|.collect(Collectors.groupingBy(...))
+|.collect(Collectors.groupingByConcurrent(...))
+|.collect(Collectors.toMap(...))
+|.collect(Collectors.toConcurrentMap(...))
+|.collect(Collectors.toUnmodifiableMap(...))
+|.collect(Collectors.partitioningBy(...))
+.1+| String
+|.collect(Collectors.joining(...))
+.3+| boolean
+|.anyMatch(...)
+|.allMatch(...)
+|.noneMatch(...)
+.1+| long
+|.count()
+.7+| T or Optional<T>
+|findAny()
+|findFirst()
+|min(...)
+|max(...)
+|.collect(Collectors.maxBy(...))
+|.collect(Collectors.minBy(...))
+|reduce(...)
+.2+| void
+|forEach(...)
+|forEachOrdered(...)
+.1+| T[]
+|toArray(...)
+.1+| Stream<T>
+| Any intermediate operation of https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/stream/Stream.html[`Stream`] class (like https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/stream/Stream.html#filter(java.util.function.Predicate)[filter()], https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/stream/Stream.html#map(java.util.function.Function)[map()], etc.)
+|===
+
+== Consequences
+
+What becomes easier or more difficult to do because of this change?
+
+* It becomes easier to decide where to place new utility method-aliases in the future.
+
+* Compared to other grouping criteria, the grouping method by output type is the simplest, unambiguous and doesn't introduce a high level of granularity on the class structure.
+
+On the other hand:
+
+* This is just a decision. We have to create separate documentation page with described criteria and classes.
+
+* In some exceptional cases, the grouping by output type will require some extra decisions to avoid too abstract class naming. For example, we have class with name `Finders` (methods like `findFirst()`, `findAny()`, etc.). But for method `reduce()` this class name is not appropriate. In such case we need to rename the class or (may be better) extract `reduce()` to separate class like `Reducers`. This decision will require additional ADR, of course.
