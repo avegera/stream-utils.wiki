@@ -1,44 +1,128 @@
 == Status
 |===========================
-| Status        | PROPOSED
+| Status        | ACCEPTED
 | Created Date  | 2023-01-12
-| Decision Date |
+| Decision Date | 2023-02-26
 |===========================
 
 == Context
 
-Почему надо покороче?
-Кто-то не любит статические импорты и юзает, надо использовать что-то
+We decided to split methods into classes by result type (see ADR-2). This ADR should provide naming convention for classes.
 
+Naming requirements:
 
-Примеры названия классов:
+* Meaningful
+* Readable
+* As short as possible (for non-static import)
 
-We decided split methods by result type (see ADR-2).
+References to java-libraries:
 
+* JDK classes (Arrays, Objects, Spliterators, etc.),
 
+* Guava classes (Sets, Lists, etc.)
 
-Utils | long naming |
-Lists (plural form of result type) |
+* Apache Commons (StringUtils, CollectionUtils, etc.)
 
+The following table contains comparison of different class naming conventions:
 
-References:
-Java utility methods examples
-Guava naming
+[options="header"]
+|===
+| Class Naming | Examples | Pros | Cons
+|*First letter of Result Type*
+|
+L.java for List<T>
+
+S.java for Set<T>
+
+...
+
+| * Extremely short
+
+|* Not meaningful
+
+* Not Readable
+
+* What if the first letters are the same?
+
+| *Result Type + Suffix*
+|
+ListUtils.java
+
+SetUtils.java
+
+...
+|* Readable
+
+|* Long naming for non-static import
+
+|*Plural form of result type*
+|Lists.java
+
+Sets.java
+
+Booleans.java
+
+Longs.java
+
+Voids.java
+
+...
+|
+* Short
+
+* Readable
+
+| * Not meaningful class names like `Voids`, `Longs`, etc.
+
+| *Base on method semantic (plural form)*
+|Lists.java
+
+Sets.java
+
+Counters.java
+
+Iterators.java
+
+...
+
+|
+* Short
+
+* Readable
+
+* Meaningful
+
+|* Need to search a good name for new result types each time
+|===
 
 == Decision
-What is the change that we're proposing and/or doing?
 
+The decision is to use class naming based on method semantic. Better to focus on result type as much as possible.
 
-If result type is and no methods . SO it's ok to call class as feature, not by result type name.
-For instance, methods `forEach()` and `forEachOrdered()` return `void`.
-It's fine to call class `Iterators` instead of `Voids` because it's more meaningful.
+The following table  contains proposed class names by method result type:
 
-THe disadvantage, if in future it will be some new method with void result but without forEach() method nature, we will need to crate a new class.
-
-Analysis of JDK 19 API says that we don't have it in nearest future.
-
-
-
+[options="header"]
+|===
+| Method Result Type | Class Name
+| Stream<T>          | Streams
+| List<T>            | Lists
+| Set<T>             | Sets
+| Map<K, V>          | Maps
+| String             | Strings
+| T[]                | Arrays
+| boolean            | Matchers
+| long               | Counters
+| T or Optional<T>   | Finders
+| void               | Iterators
+|===
 
 == Consequences
 What becomes easier or more difficult to do because of this change?
+
+Class naming based on method semantic will:
+
+* Provide meaningful class names for library users
+
+On the other hand:
+
+* It requires to search good class name each time for any new result type in the future

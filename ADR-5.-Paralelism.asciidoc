@@ -8,7 +8,7 @@
 == Context
 Specify should we support parallel operations or not.
 
-If not, what if we will decide to add parallel operations in future.
+If not, what if we will decide to add parallel operations in the future.
 
 == Decision
 What is the change that we're proposing and/or doing?

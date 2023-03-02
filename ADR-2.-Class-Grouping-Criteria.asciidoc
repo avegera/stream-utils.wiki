@@ -82,19 +82,19 @@ For example: List, Set, Map, String, boolean, long, void, etc.
 
 == Decision
 
-. We will group methods by output type. For method-aliases:
-.. without terminal operation (i.e. returns `Stream<T>`) a separate class should be introduced.
+. The decision is to group methods by result type. For method-aliases:
+.. without terminal operation (i.e. returns `Stream<T>`) a separate class should be introduced
 .. with terminal operation:
-... use separate class for each output type.
-... in case of java collection framework interfaces (List<T>, Set<T>, Map<K, V>, etc.) separate class should be introduced (per collection).
+... use separate class for each result type
+... in case of java collection framework interfaces (List<T>, Set<T>, Map<K, V>, etc.) separate class should be introduced (per collection)
 
-. In rare cases it might be required to introduce a new class with the same return type. We should avoid it in general. But if it's really necessary, then it must be approved through the new ADR.
+. In rare cases it might be required to introduce a new class with the same return type. We should avoid it in general! But if it's really necessary, then it must be approved through the new ADR.
 
 The following table contains an example list of methods grouped by output type:
 
 [options="header"]
 |===
-| Method Output Type | Operation
+| Method Result Type | Operation
 .2+| List<T>
 |.collect(Collectors.toList())
 |.collect(Collectors.toUnmodifiableList())
