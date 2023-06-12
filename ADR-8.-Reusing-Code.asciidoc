@@ -1,3 +1,10 @@
+== Status
+|===========================
+| Status        | PROPOSED
+| Created Date  | 2023-01-21
+| Decision Date |
+|===========================
+
 == Context
 
 Could methods from library class A use another methods from class B in `stream-utils`?
@@ -5,4 +12,7 @@ Could methods from library class A use another methods from class B in `stream-u
 the most re-usable method is `safeStream()` (it might be exception), but what about others?
 
 == Decision
+What is the change that we're proposing and/or doing?
 
+== Consequences
+What becomes easier or more difficult to do because of this change?

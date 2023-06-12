@@ -6,10 +6,37 @@
 |===========================
 
 == Context
-It's important to decide from the beginning, which type of outputs will be default: mutable or immutable
+It's important to decide from the beginning, which type of outputs will be default: mutable or immutable?
+
+For example, the result of method mapToSet() should be mutable list or immutable?
+
+*Return mutable:*
+
+Pros
+
+* Easy to edit collection
+
+* TBD
+
+Cons
+
+* TBD
+
+*Return immutable:*
+
+Pros
+
+* TBD
+
+Cons
+
+* Implicitly that collection non-editable (runtime exceptions)
+
 
 == Decision
-What is the change that we're proposing and/or doing?
+By default, library should return mutable collections.
+
+To return need to use suffix with specified collection type (like ...ToImmutableList(), ...ToUnmodifiableList(), ...ToReadOnlyList(), etc).
 
 == Consequences
 What becomes easier or more difficult to do because of this change?

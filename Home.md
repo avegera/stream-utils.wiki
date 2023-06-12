@@ -12,13 +12,14 @@ The Architecture Decision Records (ADR) specified using [template by Michael Nyg
 
 The list of ADRs describes the decisions that affect development direction:
 
-* [ADR-1. One class vs Many Classes](ADR-1.-One-Class-vs-Many-Classes.asciidoc)
-* [ADR-2. Class Structure](ADR-2.-Class-Grouping-Criteria.asciidoc)
-* [ADR-3. Nullability](ADR-3.-Input-Nullability.asciidoc)
-* [ADR-4. Immutability](ADR-4.-Immutability.asciidoc)
-* [ADR-5. Parallelism](ADR-5.-Paralelism.asciidoc)
-* [ADR-6. Class Naming](ADR-6.-Class-Naming.asciidoc)
-* [ADR-7. Method Naming](ADR-7.-Method-Naming.asciidoc)
+* [ADR-1. One class vs Many Classes](https://github.com/avegera/stream-utils/wiki/ADR-1.-One-Class-vs-Many-Classes)
+* [ADR-2. Class Structure](https://github.com/avegera/stream-utils/wiki/ADR-2.-Class-Grouping-Criteria)
+* [ADR-3. Nullability](https://github.com/avegera/stream-utils/wiki/ADR-3.-Input-Nullability)
+* [ADR-4. Immutability](https://github.com/avegera/stream-utils/wiki/ADR-4.-Immutability)
+* [ADR-5. Parallelism]https://github.com/avegera/stream-utils/wiki/ADR-5.-Paralelism)
+* [ADR-6. Class Naming](https://github.com/avegera/stream-utils/wiki/ADR-6.-Class-Naming)
+* [ADR-7. Method Naming](https://github.com/avegera/stream-utils/wiki/ADR-7.-Method-Naming)
+* [ADR-8. Reusing Code](https://github.com/avegera/stream-utils/wiki/ADR-8.-Reusing-Code)
 
 ## TODO
 

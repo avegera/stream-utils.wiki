@@ -6,22 +6,25 @@
 |===========================
 
 == Context
-What is the issue that we're seeing that is motivating this decision or change?
+The library is safe for nullable collections by default. In other words, if input collection is null it will be replaced with empty collection.
 
-== Decision
-Библиотека по умолчанию безопасно работает с Null-коллекциями. То есть даже если коллекция is null, то она будет заменена empty коллекцией. 
+We can omit prefix `safe` for method and class namings (see ADR-2 and ADR-6).
 
-Для простоты синтаксиса слово safe можно опустить (см. ADR-4 и ADR-5)
+Q: But what if input predicate/mapper/etc. is null?
 
-Но что если  предикат или что-то другое is null?
- надо заюзать аннотацию.
+Options:
+* use @NotNull annotation
+* use Objects.requireNotNull
+* use javadoc
 
-ВЫбор аннотации не принципиален, главное сделать через optional dependency
-
-https://github.com/JetBrains/java-annotations
-
+Annotation providers (can be maven optional dependency):
+* https://github.com/JetBrains/java-annotations
+* TBD
 
 if someone want to throw NPE before they can do it manually before the stream-utils method call.
+
+== Decision
+
 
 == Consequences
 What becomes easier or more difficult to do because of this change?
