@@ -16,7 +16,7 @@ The list of ADRs describes the decisions that affect development direction:
 * [ADR-2. Class Structure](https://github.com/avegera/stream-utils/wiki/ADR-2.-Class-Grouping-Criteria)
 * [ADR-3. Nullability](https://github.com/avegera/stream-utils/wiki/ADR-3.-Input-Nullability)
 * [ADR-4. Immutability](https://github.com/avegera/stream-utils/wiki/ADR-4.-Immutability)
-* [ADR-5. Parallelism]https://github.com/avegera/stream-utils/wiki/ADR-5.-Paralelism)
+* [ADR-5. Parallelism](https://github.com/avegera/stream-utils/wiki/ADR-5.-Paralelism)
 * [ADR-6. Class Naming](https://github.com/avegera/stream-utils/wiki/ADR-6.-Class-Naming)
 * [ADR-7. Method Naming](https://github.com/avegera/stream-utils/wiki/ADR-7.-Method-Naming)
 * [ADR-8. Reusing Code](https://github.com/avegera/stream-utils/wiki/ADR-8.-Reusing-Code)
