@@ -13,11 +13,13 @@ We can omit prefix `safe` for method and class namings (see ADR-2 and ADR-6).
 Q: But what if input predicate/mapper/etc. is null?
 
 Options:
+
 * use @NotNull annotation
 * use Objects.requireNotNull
 * use javadoc
 
 Annotation providers (can be maven optional dependency):
+
 * https://github.com/JetBrains/java-annotations
 * TBD
 

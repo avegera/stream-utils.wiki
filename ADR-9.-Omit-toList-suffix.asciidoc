@@ -6,7 +6,9 @@
 |===========================
 
 == Context
+Need take into account in naming the most frequent operation `.collect(toList())`.
 
+TODO: attach screenshot from github search by keyword `.collect(toList())`
 
 == Decision
 What is the change that we're proposing and/or doing?

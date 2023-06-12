@@ -29,13 +29,6 @@ if operation calls intermediate operation + collect() then keep in naming only i
 For example, method-alias for `safeStream().map(...).collect(toSet())`
 should have name mapToSet().
 
-Need take into account in naming the most frequent operation `.collect(toList())`.
-
-*TODO:*
-
-* attach screenshot from github search by keyword `.collect(toList())`
-
-*  create separate ADR for toList (and specify if we need to omit `toList` suffix)
 
 For collection result types:
 
